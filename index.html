@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8eaf0">
+  <title>Mi diario secreto</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-icon">🔐</div>
+      <p class="eyebrow">UN RINCÓN SOLO PARA TI</p>
+      <h1 id="lockTitle">Tu diario secreto</h1>
+      <p id="lockDescription">Crea una forma de proteger tus recuerdos.</p>
+      <div id="setupArea" class="hidden">
+        <label for="lockType">Tipo de candado</label>
+        <select id="lockType">
+          <option value="pin">Código numérico</option>
+          <option value="word">Palabra clave</option>
+          <option value="pattern">Dibujar una figura</option>
+        </select>
+        <div id="setupInputWrap">
+          <label for="setupSecret" id="secretLabel">Tu código</label>
+          <input id="setupSecret" type="password" autocomplete="new-password" placeholder="Escribe tu código">
+        </div>
+        <div id="patternSetup" class="pattern-wrap hidden">
+          <p>Une al menos 4 puntos para crear tu figura.</p>
+          <div class="pattern-grid" id="setupGrid"></div>
+          <button class="soft-button small" id="clearSetupPattern">Borrar figura</button>
+        </div>
+        <button class="primary-button" id="createLock">Crear mi candado</button>
+      </div>
+      <div id="unlockArea" class="hidden">
+        <div id="unlockInputWrap">
+          <label for="unlockSecret" id="unlockLabel">Código</label>
+          <input id="unlockSecret" type="password" autocomplete="current-password" placeholder="Escribe para abrir">
+        </div>
+        <div id="patternUnlock" class="pattern-wrap hidden">
+          <p>Dibuja tu figura para abrir el diario.</p>
+          <div class="pattern-grid" id="unlockGrid"></div>
+          <button class="soft-button small" id="clearUnlockPattern">Borrar figura</button>
+        </div>
+        <button class="primary-button" id="unlockButton">Abrir mi diario</button>
+      </div>
+      <p id="lockMessage" class="message" aria-live="polite"></p>
+      <p class="privacy-note">Tus páginas se guardan en este navegador y se cifran con tu clave. No se suben a internet.</p>
+    </div>
+  </section>
+
+  <main id="journalApp" class="hidden">
+    <header class="topbar">
+      <div class="brand"><span>🌷</span><div><strong>Mi diario</strong><small>pequeños momentos, grandes recuerdos</small></div></div>
+      <div class="top-actions">
+        <button class="soft-button" id="addPage">＋ Nueva hoja</button>
+        <button class="soft-button" id="lockNow">🔒 Cerrar</button>
+      </div>
+    </header>
+
+    <div class="journal-layout">
+      <aside class="side-panel">
+        <div class="side-heading">Mis recuerdos ✨</div>
+        <p class="side-hint">Las fechas aparecen cuando escribes algo en una hoja.</p>
+        <div id="dateTabs" class="date-tabs"></div>
+        <div class="decor-card">
+          <span>☁️</span>
+          <p>Este espacio es tuyo.<br>Escribe sin apuro.</p>
+        </div>
+      </aside>
+
+      <section class="desk">
+        <div class="book">
+          <div class="book-spine"></div>
+          <div class="paper">
+            <div class="paper-top">
+              <span class="page-label" id="pageNumber">HOJA 1</span>
+              <span class="today-label" id="todayLabel"></span>
+            </div>
+            <input id="pageTitle" class="page-title" placeholder="Un título para este día..." maxlength="80">
+            <textarea id="pageText" class="page-text" placeholder="Querido diario...&#10;&#10;Escribe aquí tus ideas, recuerdos, sueños o cualquier cosa que quieras guardar."></textarea>
+            <div class="paper-footer"><span>♡</span><span id="wordCount">0 palabras</span></div>
+          </div>
+          <div class="page-edge"></div>
+        </div>
+        <div class="page-controls">
+          <button class="soft-button" id="prevPage">← Anterior</button>
+          <span id="pageCounter">1 / 1</span>
+          <button class="soft-button" id="nextPage">Siguiente →</button>
+        </div>
+      </section>
+
+      <aside class="tool-panel">
+        <div class="tool-heading">Decora tu diario 🎀</div>
+        <p class="tool-hint">Añade un detalle a la hoja actual.</p>
+        <div class="tool-section">
+          <h3>Stickers</h3>
+          <div class="sticker-grid" id="stickerGrid">
+            <button data-sticker="🐱">🐱</button><button data-sticker="🐶">🐶</button><button data-sticker="🐰">🐰</button>
+            <button data-sticker="🦊">🦊</button><button data-sticker="🐼">🐼</button><button data-sticker="🐻">🐻</button>
+            <button data-sticker="🦋">🦋</button><button data-sticker="🌷">🌷</button><button data-sticker="🌼">🌼</button>
+            <button data-sticker="🍓">🍓</button><button data-sticker="🌙">🌙</button><button data-sticker="⭐">⭐</button>
+            <button data-sticker="☁️">☁️</button><button data-sticker="🍄">🍄</button><button data-sticker="💗">💗</button>
+          </div>
+        </div>
+        <div class="tool-section">
+          <h3>Notas adhesivas</h3>
+          <div class="note-colors">
+            <button class="note-choice pink" data-color="pink">Rosa</button>
+            <button class="note-choice yellow" data-color="yellow">Amarilla</button>
+            <button class="note-choice lilac" data-color="lilac">Lila</button>
+            <button class="note-choice mint" data-color="mint">Menta</button>
+          </div>
+          <button class="soft-button full" id="addNote">＋ Añadir nota</button>
+        </div>
+        <div class="tool-section mini-tip">💡 Consejo: puedes usar una nota para anotar una idea que no quieras olvidar.</div>
+      </aside>
+    </div>
+    <footer class="app-footer">Hecho de papel, colores suaves y recuerdos 🌸</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

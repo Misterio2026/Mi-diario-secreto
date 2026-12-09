@@ -1,0 +1,23 @@
+DIARIO PASTEL 🌷
+
+Cómo usar:
+1. Descomprime la carpeta.
+2. Abre index.html con Chrome, Edge o Firefox.
+3. La primera vez, elige el tipo de candado y crea tu clave.
+4. Escribe en las hojas, cambia de página y añade stickers o notas adhesivas.
+
+Características:
+- Candado con PIN, palabra clave o patrón de puntos.
+- Hojas de diario con navegación.
+- Etiquetas de fecha que aparecen solo cuando una hoja tiene contenido.
+- Stickers de animales y otros elementos.
+- Notas adhesivas en cuatro colores pastel.
+- Diseño adaptable a computadora y tablet.
+- Las páginas se guardan localmente y se cifran con AES-GCM usando una clave derivada de tu contraseña.
+
+Importante:
+- El diario queda guardado en el navegador y dispositivo donde lo uses. No se sincroniza automáticamente entre dispositivos.
+- No olvides tu clave: no hay recuperación si la pierdes.
+- Para que funcione el cifrado, abre el archivo en un navegador moderno. En algunos navegadores el cifrado puede requerir abrirlo desde localhost o HTTPS.
+- No borres los datos del sitio/navegador si quieres conservar tu diario.
+- La fuente decorativa puede necesitar conexión a internet; el diario funciona sin ella.
